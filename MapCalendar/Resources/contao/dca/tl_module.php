@@ -16,10 +16,25 @@ $GLOBALS['TL_DCA']['tl_module']['fields']['dsbCal'] = array
 (
     'label' => &$GLOBALS['TL_LANG']['tl_module']['dsbCal'],
     'exclude' => true,
-    'inputType'             => 'select',
-    'foreignKey'            => 'tl_calendar.title',
     'sql'                    => 'int (8) NULL',
-    'eval' 			=> array('tl_class'=>'clr')
+'inputType' 		=> 'multiColumnWizard',
+    'eval' 			=> array
+    (
+        'columnFields' => array
+        (
+            'calendar1' => array
+            (
+                'label'                 => &$GLOBALS['TL_LANG']['tl_module']['calendar1'],
+                'exclude'               => true,
+                'inputType'             => 'select',
+                'foreignKey'            => 'tl_calendar.title',
+                'eval'                  => ['style'=>'width:220px'],
+            ),
+        ),
+        'tl_class' => "clr",
+        'dragAndDrop' => false
+    ),
+    'sql' => "blob NULL"
 
 );
 $GLOBALS['TL_DCA']['tl_module']['fields']['verbandCalendars'] = array

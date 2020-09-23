@@ -78,7 +78,7 @@ class MapCalendarModule extends Module
     protected function compile()
     {
 	    
-        $this->loadEvents();
+        $this->loadEvents("dsb");
         $lvs = \Contao\StringUtil::deserialize($this->verbandCalendars);
         array_unshift($lvs, ["selectTitle" => "Bundesland oder Verband"]);
 
@@ -109,7 +109,11 @@ class MapCalendarModule extends Module
             $this->innerTpl->activeText = $cals[$id]["activeText"];
         }
         if ($id === "dsb") {
-            $thisIds = [$this->dsbCal];
+            $dsbCals = \Contao\StringUtil::deserialize($this->dsbCal);
+            $thisIds = [];
+            foreach ($dsbCals as $c) {
+                $thisIds[] = $c["calendar1"];
+            }            
             $this->innerTpl->activeStr = "Deutschen Schachbundes";
             $this->innerTpl->activeText = "Alle Termine des";
         }

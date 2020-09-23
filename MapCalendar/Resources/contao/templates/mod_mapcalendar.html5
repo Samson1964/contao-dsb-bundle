@@ -23,10 +23,10 @@ $GLOBALS['TL_BODY'][] = \Template::generateScriptTag('bundles/redmindmapcalendar
             <div class="calframe">
                 <div class="buttons">
                     <div class="button first">
-                        <a class="loadcal active" data-area="lvs">Landesverbände</a>
+                        <a class="loadcal" data-area="lvs">Landesverbände</a>
                     </div>
                     <div class="button">
-                        <a class="loadcal" data-area="dsb">Deutscher Schachbund</a>
+                        <a class="loadcal active" data-area="dsb">Deutscher Schachbund</a>
                     </div>
                     <div class="btnframe last">
 	                    <div class="widget-select">
