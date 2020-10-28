@@ -65,6 +65,8 @@ $lastMonth=false;
         <div class="more">
             <?php if(strpos($event->cssClass,"abgesagt")!==false):?>
             abgesagt
+            <?php elseif(strpos($event->cssClass,"verschoben")!==false):?>
+            verschoben
             <?php elseif($link):?>
             <a href="<?=$link?>" class="ctamore" <?=$event->source=="external"?' target="_blank" rel="noopener"':''?>>mehr</a>
             <?php endif?>
