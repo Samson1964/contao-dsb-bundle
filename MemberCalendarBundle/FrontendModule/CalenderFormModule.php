@@ -95,13 +95,35 @@ class CalenderFormModule extends Module
         if ($form->validate()) {
             $arrData = $form->fetchAll();
 
+            $addTime=false;
+            $startTime = new DateTime($arrData['startDate']);              
+            
             $startDate = new DateTime($arrData['startDate']);
-            $startTime = new DateTime($arrData['startDate']." ".$arrData['startTime']);
 
-            if ($arrData['endDate']) {
-                $endDate = new DateTime($arrData['endDate']);
-                $endTime = new DateTime($arrData['endDate']." ".$arrData['endTime']);
+            if($arrData['startTime']){
+              $addTime=true;
+              $startTime = new DateTime($arrData['startDate']." ".$arrData['startTime']);              
             }
+
+            if ($arrData['endDate']){
+              $endDate = new DateTime($arrData['endDate']);
+            }
+            if ($arrData['endTime']) {
+              if ($arrData['endDate']){
+                $endTime = new DateTime($arrData['endDate']." ".$arrData['endTime']);
+              }else{
+                $endTime = new DateTime($arrData['startDate']." ".$arrData['endTime']);
+              }              
+            }else{
+              if ($arrData['endDate']){
+                $endTime = new DateTime($arrData['endDate']." 23:59:59");
+              }else{
+                $endTime = new DateTime($arrData['startDate']." 23:59:59");
+              }              
+            }
+            
+
+
 
             if ($arrData['event_id']) {
                 $calendar = CalendarEventsModel::findOneById($arrData['event_id']);
@@ -113,12 +135,21 @@ class CalenderFormModule extends Module
             $calendar->published = 1;
             $calendar->pid = $arrData['calendar_id'];
             $calendar->title = $arrData['title'];
+
             $calendar->startDate = $startDate->getTimestamp();
+
+            $calendar->addTime = "";
             $calendar->startTime = $startTime->getTimestamp();
-            if ($endDate) {
-                $calendar->endDate = $endDate->getTimestamp();
-                $calendar->endTime = $endTime->getTimestamp();
+            $calendar->endTime = $endTime->getTimestamp();
+            $calendar->endDate = null;
+            
+            if($addTime){
+              $calendar->addTime = "1";
             }
+            if ($arrData['endDate']){
+              $calendar->endDate = $endDate->getTimestamp();
+            }
+
             $calendar->location = $arrData['location'];
             $calendar->teaser = StringUtil::decodeEntities($arrData['teaser']);
             $calendar->eventType = $arrData['eventType'] ?: [];
@@ -180,6 +211,15 @@ class CalenderFormModule extends Module
                 'value' => $data['id'],
             ]);
         }
+
+        if(!$data['addTime']){
+          unset($data["startTime"]);
+          unset($data["endTime"]);
+        }
+        if(date("H:i:s",(int)$data["endTime"])=="23:59:59"){
+          unset($data["endTime"]);
+        }
+          
 
         $objForm->addFormField('calendar_id', [
             'label' => &$GLOBALS['TL_LANG']['calendar_form']['calendar'],
