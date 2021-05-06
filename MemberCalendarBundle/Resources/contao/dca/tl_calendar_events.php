@@ -16,6 +16,19 @@ PaletteManipulator::create()
     ->addField('memberId', 'title')
     ->applyToPalette('default', 'tl_calendar_events');
 
+PaletteManipulator::create()
+    ->addField('memberId', 'title')
+    ->applyToPalette('internal', 'tl_calendar_events');
+
+PaletteManipulator::create()
+    ->addField('memberId', 'title')
+    ->applyToPalette('article', 'tl_calendar_events');
+
+PaletteManipulator::create()
+    ->addField('memberId', 'title')
+    ->applyToPalette('external', 'tl_calendar_events');
+
+
 $GLOBALS['TL_DCA']['tl_calendar_events']['fields']['memberId'] = [
     'exclude' => true,
     'search' => true,
