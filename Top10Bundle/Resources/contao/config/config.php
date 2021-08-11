@@ -10,3 +10,4 @@ declare(strict_types=1);
  * @license    proprietary
  */
 $GLOBALS['FE_MOD']['redmind']['top10player'] = \Redmind\Top10Bundle\FrontendModule\Top10Module::class;
+$GLOBALS['FE_MOD']['redmind']['topDSBPlayer'] = \Redmind\Top10Bundle\FrontendModule\TopModuleDSB::class;

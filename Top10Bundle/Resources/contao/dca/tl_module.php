@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 
 $GLOBALS['TL_DCA']['tl_module']['palettes']['top10player'] = '{title_legend},name,type;{top10_legend},dwzFeed,eloFeed,imgSize,verbandLinks;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
+$GLOBALS['TL_DCA']['tl_module']['palettes']['topDSBPlayer'] = '{title_legend},name,type;{top10_legend},dwzFeed,eloFeed,imgSize,verbandLinks;{protected_legend:hide},protected;{expert_legend:hide},guests,cssID';
 
 $GLOBALS['TL_DCA']['tl_module']['fields']['dwzFeed'] = array
 (
