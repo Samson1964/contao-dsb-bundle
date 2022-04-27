@@ -7,82 +7,82 @@ $lastMonth=false;
 ?>
 
 <div class="head">
-    <h2>Schachturniere, Meisterschaften, etc.</h2>
-    <?php if($this->activeStr): ?>
-        <div class="actcal"><?=$this->activeText?>&nbsp; <span><?=$this->activeStr?></span></div>
-    <?php endif ?>
-    <div style="clear:both"></div>
+	<h2>Schachturniere, Meisterschaften, etc.</h2>
+	<?php if($this->activeStr): ?>
+		<div class="actcal"><?=$this->activeText?>&nbsp; <span><?=$this->activeStr?></span></div>
+	<?php endif ?>
+	<div style="clear:both"></div>
 </div>
 
 <?php if($this->events): ?>
 	<div class="inner">
-    	<div class="scroll">
+		<div class="scroll">
 <?php foreach($this->events as $event):
-        $count++;
-    $link= Events::generateEventUrl($event);
-        if(strftime("%d.%m.%Y", $event->startDate)==strftime("%d.%m.%Y", $event->endDate) || $event->endDate == 0) {
-            //single day event
-            $date=strftime("%d.%m.%Y", $event->startDate);
-        }else{
-            //multi day event
-            if(strftime("%m", $event->startDate)==strftime("%m", $event->endDate)){
-                //same month!
-                $date=strftime("%d.", $event->startDate)." - ".strftime("%d.%m.%Y", $event->endDate);
-            }else{
-                //different months for start & end
-                $date=strftime("%d.%m.", $event->startDate)." - ".strftime("%d.%m.%Y", $event->endDate);
-            }
-        }
-        ?>
-    <?php if($lastMonth!=strftime("%B", $event->startDate)):
-        $count=1;
-        $lastMonth=strftime("%B", $event->startDate); ?>
-        <div class="month"><?=$lastMonth?></div>
-    <?php endif?>
+	$count++;
+	$link= Events::generateEventUrl($event);
+		if(strftime("%d.%m.%Y", $event->startDate)==strftime("%d.%m.%Y", $event->endDate) || $event->endDate == 0) {
+			//single day event
+			$date=strftime("%d.%m.%Y", $event->startDate);
+		}else{
+			//multi day event
+			if(strftime("%m", $event->startDate)==strftime("%m", $event->endDate)){
+				//same month!
+				$date=strftime("%d.", $event->startDate)." - ".strftime("%d.%m.%Y", $event->endDate);
+			}else{
+				//different months for start & end
+				$date=strftime("%d.%m.", $event->startDate)." - ".strftime("%d.%m.%Y", $event->endDate);
+			}
+		}
+		?>
+	<?php if($lastMonth!=strftime("%B", $event->startDate)):
+		$count=1;
+		$lastMonth=strftime("%B", $event->startDate); ?>
+		<div class="month"><?=$lastMonth?></div>
+	<?php endif?>
 
-    <div class="eventrow <?=$event->cssClass?><?=$count%2?' even':' odd'?><?=$count==1?' first':''?>">
-        <div class="date">
-            <?php if($link):?>
-                <a href="<?=$link?>"<?=$event->source=="external"?' target="_blank" rel="noopener"':''?>><?=$date?></a>
-            <?php else: ?>
-                <?=$date?>
-            <?php endif?>
-        </div>
-        <div class="title">
-            <?php if($link):?>
-                <a href="<?=$link?>"<?=$event->source=="external"?' target="_blank" rel="noopener"':''?>><?=$event->title ?></a>
-            <?php else: ?>
-                <?=$event->title ?>
-            <?php endif?>
-        </div>
-        <div class="place">
-            <?php if($link):?>
-                <a href="<?=$link?>"<?=$event->source=="external"?' target="_blank" rel="noopener"':''?>><?=$event->location ?>&nbsp;</a>
-            <?php else: ?>
-                <?=$event->location ?>&nbsp;
-            <?php endif?>
-        </div>
-        <div class="more">
-            <?php if(strpos($event->cssClass,"abgesagt")!==false):?>
-            abgesagt
-            <?php elseif(strpos($event->cssClass,"verschoben")!==false):?>
-            verschoben
-            <?php elseif($link):?>
-            <a href="<?=$link?>" class="ctamore" <?=$event->source=="external"?' target="_blank" rel="noopener"':''?>>mehr</a>
-            <?php endif?>
-        </div>
-    </div>
+	<div class="eventrow <?=$event->cssClass?><?=$count%2?' even':' odd'?><?=$count==1?' first':''?>">
+		<div class="date">
+			<?php if($link):?>
+				<a href="<?=$link?>"<?=$event->source=="external"?' target="_blank" rel="noopener"':''?>><?=$date?></a>
+			<?php else: ?>
+				<?=$date?>
+			<?php endif?>
+		</div>
+		<div class="title">
+			<?php if($link):?>
+				<a href="<?=$link?>"<?=$event->source=="external"?' target="_blank" rel="noopener"':''?>><?=$event->title ?></a>
+			<?php else: ?>
+				<?=$event->title ?>
+			<?php endif?>
+		</div>
+		<div class="place">
+			<?php if($link):?>
+				<a href="<?=$link?>"<?=$event->source=="external"?' target="_blank" rel="noopener"':''?>><?=$event->location ?>&nbsp;</a>
+			<?php else: ?>
+				<?=$event->location ?>&nbsp;
+			<?php endif?>
+		</div>
+		<div class="more">
+			<?php if(strpos($event->cssClass,"abgesagt")!==false):?>
+			abgesagt
+			<?php elseif(strpos($event->cssClass,"verschoben")!==false):?>
+			verschoben
+			<?php elseif($link):?>
+			<a href="<?=$link?>" class="ctamore" <?=$event->source=="external"?' target="_blank" rel="noopener"':''?>>mehr</a>
+			<?php endif?>
+		</div>
+	</div>
 <?php endforeach?>
-    </div>
-    </div>    
+	</div>
+	</div>
 <?php else: ?>
 	<div class="inner noevents">
-		<p>Keine Termine gefunden.<br><span>Bitte verändern Sie ggf. die Filtereinstellungen.</span></p>
+		<p>Keine Termine gefunden.<br><span>Bitte verändern Sie ggfs. die Filtereinstellungen.</span></p>
 	</div>
 <?php endif ?>
 
 
 <div class="calbottom">
-    <a href="<?=$this->replaceInsertTags("{{link_url::22}}");?>" class="ctamore">Alle Termine anzeigen</a>
-    <a href="<?=$this->replaceInsertTags("{{link_url::1127}}");?>" class="ctabtn small">Veranstaltung melden</a>
+	<a href="<?=$this->replaceInsertTags("{{link_url::350}}");?>" class="ctamore">Alle DSB-Termine anzeigen</a>
+	<a href="<?=$this->replaceInsertTags("{{link_url::1127}}");?>" class="ctabtn small">Veranstaltung melden</a>
 </div>

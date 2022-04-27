@@ -21,7 +21,7 @@ $GLOBALS['TL_BODY'][] = \Template::generateScriptTag('bundles/redmindtop10/top10
             <a class="loadplayer active" data-area="offen">OFFEN</a>
         </div>
         <div class="btnframe">
-            <a class="loadplayer" data-area="damen">DAMEN</a>
+            <a class="loadplayer" data-area="damen">FRAUEN</a>
         </div>
         <div class="btnframe">
             <a class="loadplayer" data-area="junioren">JUNIOREN</a>
