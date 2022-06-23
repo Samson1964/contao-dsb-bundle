@@ -1,3 +1,8 @@
+23.06.2022
+
+* Terminbearbeitung mod_calendar_form.html5: Das optionale Bild wurde in voller Größe angezeigt -> beschränkt auf 600px Breite und picture-Tag durch image-Tag ersetzt
+* CalendarListModule.php: Termin wurde nach Löschung in Liste weiter aufgeführt. Schuld war der Seitencache. Also kein Fehler im Modul.
+
 27.04.2022
 
 * Top10Bundle - Template mod_top10player: DAMEN geändert auf FRAUEN (Wunsch Arne)

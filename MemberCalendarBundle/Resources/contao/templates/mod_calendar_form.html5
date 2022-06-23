@@ -4,7 +4,8 @@
 
 <?php if ($this->eventData['addImage']): ?>
 <p class="image"><strong><?= $GLOBALS['TL_LANG']['calendar_form']['uploaded_image'] ?></strong><br>
-{{picture::<?= $this->eventData['singleSRC'] ?>}}
+<i>(Das Bild wird in dieser Vorschau mit einer festen Größe von 600 Pixeln Breite dargestellt.)</i><br>
+{{image::<?= $this->eventData['singleSRC'] ?>?width=600}}
 </p>
 <?php endif; ?>
 
