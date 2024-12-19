@@ -1,3 +1,8 @@
+19.12.2024
+
+* Fix: Attempted to load class "Utf8" from namespace "Patchwork". Did you forget a "use" statement for another namespace? in Top10Bundle/FrontendModule/Top10Module.php (line 46) -> Utf8::strtoupper ersetzt durch strtoupper
+* Fix: Attempted to load class "Utf8" from namespace "Patchwork". Did you forget a "use" statement for another namespace? in Top10Bundle/FrontendModule/TopModuleDSB.php (line 46) -> Utf8::strtoupper ersetzt durch strtoupper
+
 23.06.2022
 
 * Terminbearbeitung mod_calendar_form.html5: Das optionale Bild wurde in voller Größe angezeigt -> beschränkt auf 600px Breite und picture-Tag durch image-Tag ersetzt

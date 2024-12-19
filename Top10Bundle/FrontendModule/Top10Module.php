@@ -43,7 +43,8 @@ class Top10Module extends Module
         if (TL_MODE === 'BE') {
             $template = new BackendTemplate('be_wildcard');
 
-            $template->wildcard = '### '.Utf8::strtoupper($GLOBALS['TL_LANG']['FMD']['top10player'][0]).' ###';
+            //$template->wildcard = '### '.Utf8::strtoupper($GLOBALS['TL_LANG']['FMD']['top10player'][0]).' ###';
+            $template->wildcard = '### '.strtoupper($GLOBALS['TL_LANG']['FMD']['top10player'][0]).' ###';
             $template->title = $this->headline;
             $template->id = $this->id;
             $template->link = $this->name;
