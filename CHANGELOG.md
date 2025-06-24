@@ -1,3 +1,7 @@
+24.06.2025
+
+* Fix: Attempted to load class "Utf8" from namespace "Patchwork". Did you forget a "use" statement for another namespace? in MapCalendar/FrontendModule/MapCalendarModule.php (line 48) -> Utf8::strtoupper ersetzt durch strtoupper
+
 19.12.2024
 
 * Fix: Attempted to load class "Utf8" from namespace "Patchwork". Did you forget a "use" statement for another namespace? in Top10Bundle/FrontendModule/Top10Module.php (line 46) -> Utf8::strtoupper ersetzt durch strtoupper

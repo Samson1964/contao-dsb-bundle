@@ -45,7 +45,7 @@ class MapCalendarModule extends Module
         if (TL_MODE === 'BE') {
             $template = new BackendTemplate('be_wildcard');
 
-            $template->wildcard = '### ' . Utf8::strtoupper($GLOBALS['TL_LANG']['FMD']['mapcalendar'][0]) . ' ###';
+            $template->wildcard = '### ' . strtoupper($GLOBALS['TL_LANG']['FMD']['mapcalendar'][0]) . ' ###';
             $template->title = $this->headline;
             $template->id = $this->id;
             $template->link = $this->name;
