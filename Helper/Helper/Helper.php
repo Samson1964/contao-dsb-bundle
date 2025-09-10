@@ -19,7 +19,7 @@ use Contao\Image;
 class Helper
 {
 
-    public function generateCssString($image , $idname)
+    public static function generateCssString($image , $idname)
     {
         $cssstring="";
         if(!$image['img']['src']) return;
@@ -51,7 +51,7 @@ class Helper
                         $pattern = '/(.*)\s(\d*\.\d*|\d*)/';
                         preg_match($pattern, $scr, $matches);
                         //Only if there is density information (1x, 1.334, ...) create media query with device-picel-ratio else create media query only with width
-                        if ($matches[2]) {
+                        if (isset($matches[2])) {
                             $cssstring .= '@media ' . $s['media'] . ' and (-webkit-min-device-pixel-ratio: ' . round($matches[2],2) . ') {';
                             $cssstring .= '.' . $idname . '::before{';
                             $cssstring .= 'background-image: url(\'' . $matches[1] . '\');';

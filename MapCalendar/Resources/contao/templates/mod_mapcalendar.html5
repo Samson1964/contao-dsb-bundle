@@ -7,7 +7,7 @@ $GLOBALS['TL_BODY'][] = \Template::generateScriptTag('bundles/redmindmapcalendar
             <div class="widget-select">
                 <select id="lvselect">
                     <?php foreach ($this->lvs as $key => $l): ?>
-                        <option value="<?= $key ?>" data-mapid="<?= $l["mapid"] ?>"><?= $l["selectTitle"] ?></option>
+                        <option value="<?= $key ?>" data-mapid="<?php if(isset($l["mapid"])) echo $l["mapid"]; ?>"><?= $l["selectTitle"] ?></option>
                     <?php endforeach ?>
                 </select>
             </div>

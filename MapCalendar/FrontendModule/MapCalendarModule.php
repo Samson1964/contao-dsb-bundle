@@ -95,11 +95,12 @@ class MapCalendarModule extends Module
         $cals = \Contao\StringUtil::deserialize($this->verbandCalendars);
         array_unshift($cals, ["selectTitle" => "Bundesland oder Verband"]);
         $thisIds = [];
-        if ($id == 0 || !$id || !$cals[$id]) {
+        if ($id == 0 || !isset($id) || !isset($cals[$id])) {
             //all!
-            foreach ($cals as $c) {
-                $thisIds[] = $c["calendar1"];
-                if ($c["calendar2"]) $thisIds[] = $c["calendar2"];
+            foreach ($cals as $c) 
+            {
+            	if(isset($c["calendar1"])) $thisIds[] = $c["calendar1"];
+                if(isset($c["calendar2"])) $thisIds[] = $c["calendar2"];
             }
             $this->innerTpl->activeStr = false;
         } else {

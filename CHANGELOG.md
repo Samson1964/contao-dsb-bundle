@@ -1,3 +1,12 @@
+09.09.2025
+
+* Anpassung PHP 8
+* Fix: Non-static method Redmind\Helper\Helper\Helper::generateCssString() cannot be called statically in <?=\Redmind\Helper\Helper\Helper::generateCssString($this->picture,"newsteaser_".$this->id);?>
+* Fix: Warning: Undefined array key 2 in src/redmind/Helper/Helper/Helper.php (line 54) 
+* Fix: Warning: Undefined array key "dsb" in src/redmind/MapCalendar/FrontendModule/MapCalendarModule.php (line 98) 
+* Fix: Warning: Undefined array key "calendar1" in src/redmind/MapCalendar/FrontendModule/MapCalendarModule.php (line 101) 
+* Fix: Warning: Undefined array key "mapid" in src/redmind/MapCalendar/Resources/contao/templates/mod_mapcalendar.html5 (line 10) 
+
 24.06.2025
 
 * Fix: Attempted to load class "Utf8" from namespace "Patchwork". Did you forget a "use" statement for another namespace? in MapCalendar/FrontendModule/MapCalendarModule.php (line 48) -> Utf8::strtoupper ersetzt durch strtoupper
