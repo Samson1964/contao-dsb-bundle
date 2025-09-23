@@ -1,3 +1,7 @@
+23.09.2025
+
+* Fix: Kalendereditor zeigt kein Beschreibungsfeld -> skin vom TinyMCE hat sich geändert von contao auf oxide
+
 09.09.2025
 
 * Anpassung PHP 8

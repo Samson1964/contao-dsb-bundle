@@ -24,7 +24,7 @@
 $GLOBALS['TL_BODY'][] = \Template::generateScriptTag('assets/tinymce4/js/tinymce.min.js');
 $GLOBALS['TL_BODY'][] = \Template::generateScriptTag('assets/tinymce4/js/langs/' . $GLOBALS['TL_LANGUAGE'] . '.js');
 $GLOBALS['TL_BODY'][] = \Template::generateInlineScript("tinymce.init({
-    skin: 'contao',
+    skin: 'oxide',
     selector: 'textarea.tinymce',
     menubar: false,
     statusbar: false,
