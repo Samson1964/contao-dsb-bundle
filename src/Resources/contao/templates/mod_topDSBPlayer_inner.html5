@@ -1,0 +1,54 @@
+<div id="t10slider">
+    <?php foreach ($this->players as $player): ?>
+        <div class="player">
+            <div class="playerinner">
+                <div class="rating">
+                    <div class="rang">
+                        <span><?= $player['rang'] ?? '' ?></span>
+                    </div>
+                    <div class="rnumbers">
+                        <span class="rtype"><?= $this->area ?></span>
+                        <span class="rnumber"><?= $player['rating'] ?? '' ?></span>
+                    </div>
+                </div>
+                <?php if (!empty($player['link'])): ?>
+                    <a class="portrait" href="<?= $player['link'] ?>" <?= 'ELO' === $this->area ? 'target="_blank"' : '' ?>>
+                <?php else: ?>
+                    <div class="porttrait">
+                <?php endif; ?>
+                    <?php if (!empty($player['picture'])): ?>
+                        <?php $this->insert('picture_default', $player['picture']); ?>
+                    <?php endif; ?>
+                    <?php if (!empty($player['link'])): ?>
+                        </a>
+                    <?php else: ?>
+                        </div>
+                    <?php endif; ?>
+                <div class="source">
+                    <?= $player['quelle'] ?? '' ?>
+                </div>
+            </div>
+            <div class="playername">
+                <div class="title"><?= $player['title'] ?? '' ?>&nbsp;</div>
+                <?php if (!empty($player['link'])): ?>
+                        <a href="<?= $player['link'] ?>" <?= 'ELO' === $this->area ? 'target="_blank"' : '' ?>>
+                <?php endif; ?>
+                <span class="name"><?= trim(($player['vorname'] ?? '').' '.($player['nachname'] ?? '')) ?></span>
+                <?php if (!empty($player['link'])): ?>
+                    </a>
+                <?php endif; ?>
+                <div class="lv">&nbsp;LV <span><?= $player['verband'] ?? '' ?></span></div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<script>
+    $(function() {
+        $('#t10slider').slick({
+            fade:true,
+            prevArrow:'<button type="button" class="arrow prev"></button>',
+            nextArrow:'<button type="button" class="arrow next"></button>',
+        });
+    });
+</script>

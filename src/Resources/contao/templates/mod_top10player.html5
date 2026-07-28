@@ -1,0 +1,44 @@
+<?php
+
+use Contao\Template;
+
+$GLOBALS['TL_BODY'][] = Template::generateScriptTag('bundles/schachbulledsb/slick/slick.min.js');
+$GLOBALS['TL_BODY'][] = Template::generateStyleTag('bundles/schachbulledsb/slick/slick.css');
+$GLOBALS['TL_BODY'][] = Template::generateScriptTag('bundles/schachbulledsb/top10player.js');
+?>
+<!-- indexer::stop -->
+<div id="top10players" class="<?= $this->class ?>">
+    <div class="frame">
+    <input type="hidden" name="module_id" value="<?= $this->id ?>">
+    <div class="switch">
+        <div class="switchinner">
+            <div>
+            <label for='dwzelo' class="active" id="dwz">DWZ</label>
+            <input type='checkbox' class='slide-switch slide-switch-sm' id='dwzelo'>
+            <label for='dwzelo' id="elo">ELO</label>
+            </div>
+        </div>
+    </div>
+    <div class="buttons">
+        <div class="btnframe">
+            <a class="loadplayer active" data-area="offen">OFFEN</a>
+        </div>
+        <div class="btnframe">
+            <a class="loadplayer" data-area="damen">FRAUEN</a>
+        </div>
+        <div class="btnframe">
+            <a class="loadplayer" data-area="junioren">JUNIOREN</a>
+        </div>
+        <div class="btnframe">
+            <a class="loadplayer" data-area="juniorinnen">JUNIORINNEN</a>
+        </div>
+        <div style="clear: both"></div>
+    </div>
+    <div id="t10content">
+        <div class="inner">
+            <?= $this->inner ?>
+        </div>
+    </div>
+    </div>
+</div>
+<!-- indexer::continue -->
