@@ -44,11 +44,59 @@ Ein Wechsel auf Haste 5 ist überschaubar – betroffen ist ausschließlich
 
 ## Installation
 
+### Vorab prüfen
+
+Das Bundle ist an Haste 4 gebunden (siehe oben). Deshalb zuerst auf dem Zielsystem
+kontrollieren, was dort installiert ist:
+
+```bash
+composer show codefog/contao-haste terminal42/notification_center
+```
+
+Meldet das Haste 5.x oder Notification Center 1.7.x, lässt sich das Bundle in dieser
+Fassung nicht installieren – dann vorher auf die Haste-5-Variante umstellen.
+
+### Paketquelle
+
+Sobald das Repository auf [Packagist](https://packagist.org) eingetragen ist:
+
 ```bash
 composer require schachbulle/contao-dsb-bundle
 ```
 
-Anschließend im Contao-Backend die Datenbank aktualisieren (System → Datenbank-Aktualisierung).
+Ohne Packagist-Eintrag das GitHub-Repository als VCS-Quelle in die `composer.json`
+des Projekts eintragen:
+
+```json
+"repositories": [
+    { "type": "vcs", "url": "https://github.com/Samson1964/contao-dsb-bundle" }
+]
+```
+
+und danach `composer require schachbulle/contao-dsb-bundle:^1.0`.
+
+### Advisory-Sperre
+
+Composer ab Version 2.9 verweigert die Installation von Contao 4.13, weil für jede
+4.13-Version offene Security-Advisories vorliegen. Falls die Installation daran scheitert:
+
+```bash
+composer config policy.advisories.block false
+```
+
+### Danach
+
+Assets und Datenbank aktualisieren:
+
+```bash
+vendor/bin/contao-console contao:install
+vendor/bin/contao-console cache:clear --env=prod
+```
+
+Anschließend im Backend unter System → Datenbank-Aktualisierung den Vorschlag **prüfen**:
+Es dürfen keine Änderungen an `tl_module`, `tl_calendar`, `tl_calendar_events`,
+`tl_member` oder `tl_article` nötig sein, da alle Feldnamen und -typen unverändert sind.
+Werden dort `DROP`-Anweisungen vorgeschlagen, nicht ausführen und erst der Ursache nachgehen.
 
 ## Migration von `src/redmind/`
 
@@ -92,8 +140,23 @@ Bisher lagen die Dateien direkt im Projekt und wurden über `autoload.psr-4` der
 
 5. **Cache leeren** (`vendor/bin/contao-console cache:clear --env=prod`).
 
-Modultypen, Templatenamen und Datenbankfelder bleiben unverändert – bestehende Module und
-Inhalte müssen nicht angefasst werden.
+Modultypen, Templatenamen und Datenbankfelder bleiben unverändert – **die im Backend
+angelegten Frontend-Module müssen nicht angefasst werden.** `tl_module.type` speichert
+weiterhin `mapcalendar`, `top10player`, `topDSBPlayer`, `calendar_list` und `calendar_form`;
+diese Schlüssel registriert das Bundle unverändert, nur die dahinterliegenden Klassen sind neu.
+
+### Eigene Template-Kopien im Theme finden
+
+Das ist der einzige Punkt, an dem etwas still kaputtgehen kann: Liegt im Projekt eine
+eigene Kopie eines der acht Templates, zeigt sie noch auf die alten Asset-Pfade, und
+JavaScript (Karte, Slider, Datumsauswahl) lädt nicht mehr.
+
+```bash
+grep -rl "bundles/redmind" templates/ src/ 2>/dev/null
+```
+
+In allen Treffern `bundles/redmindmapcalendar/`, `bundles/redmindtop10/` und
+`bundles/redmindmembercalendar/` durch `bundles/schachbulledsb/` ersetzen.
 
 ## Hinweis zu Contao 4.13
 
