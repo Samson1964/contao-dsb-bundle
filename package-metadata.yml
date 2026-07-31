@@ -1,0 +1,13 @@
+# Quelle fuer die Metadaten im Contao Manager (contao/package-metadata).
+# Aenderungen hier werden von Claude in den Fork uebertragen.
+# Der englische Block wird beim Abgleich ergaenzt, falls er fehlt.
+
+de:
+    title: DSB-Erweiterungen
+    description: >
+        Contao-Erweiterungen fuer den Deutschen Schachbund: Kalenderuebersicht mit Deutschlandkarte, Top-10-Spieler, Mitglieder-Terminverwaltung und Layout-Helfer.
+    keywords:
+        - Schach
+        - DSB
+        - Kalender
+        - Top-10
