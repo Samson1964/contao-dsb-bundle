@@ -1,8 +1,10 @@
 {
     "name": "schachbulle/contao-dsb-bundle",
     "type": "contao-bundle",
+    "abandoned": true,
     "description": "Contao-Erweiterungen fuer den Deutschen Schachbund: Kalenderuebersicht mit Deutschlandkarte, Top-10-Spieler, Mitglieder-Terminverwaltung und Layout-Helfer.",
     "keywords": ["contao", "schach", "dsb", "kalender", "top10"],
+    "homepage": "https://github.com/Samson1964/contao-dsb-bundle",
     "license": "proprietary",
     "authors": [
         {

@@ -6,3 +6,6 @@
 /.vscode/
 Thumbs.db
 .DS_Store
+
+# Private Arbeitsnotiz
+/TODO.md

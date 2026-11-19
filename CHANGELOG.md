@@ -1,5 +1,8 @@
 # Changelog
 
+**Stillgelegt am 19.11.2026.** Aufgeteilt auf contao-mapcalendar-bundle,
+contao-top10-bundle, contao-membercalendar-bundle und contao-dsblayout-bundle.
+
 ## 1.0.0 – 28.07.2026
 
 Zusammenführung der vier Erweiterungen aus `src/redmind/` zu einem installierbaren

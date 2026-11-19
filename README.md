@@ -1,5 +1,20 @@
 # Contao DSB Bundle
 
+> **⚠️ Veraltet – wird nicht mehr weiterentwickelt (19.11.2026).**
+> Der Inhalt ist auf vier eigenständige Bundles aufgeteilt:
+>
+> | Bereich | Nachfolger |
+> | --- | --- |
+> | Kalenderübersicht mit Deutschlandkarte | [contao-mapcalendar-bundle](https://github.com/Samson1964/contao-mapcalendar-bundle) |
+> | Top-10-Spieler (offen und Senioren) | [contao-top10-bundle](https://github.com/Samson1964/contao-top10-bundle) |
+> | Mitglieder-Terminverwaltung | [contao-membercalendar-bundle](https://github.com/Samson1964/contao-membercalendar-bundle) |
+> | Layout-Helfer | [contao-dsblayout-bundle](https://github.com/Samson1964/contao-dsblayout-bundle) |
+>
+> Version 1.0.0 dieses Bundles lief nie produktiv. Sie enthält einen Fehler im
+> Terminformular: `CalendarEventsHasteModel` erbt von `Contao\Model` statt von
+> `Haste\Model\Model`, wodurch die Veranstaltungsarten beim Speichern verloren gehen.
+> Die Nachfolger beheben das.
+
 Contao-4.13-Erweiterung mit den Frontend-Modulen und Layout-Helfern für die Website des
 Deutschen Schachbundes.
 
